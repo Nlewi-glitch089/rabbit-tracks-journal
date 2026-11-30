@@ -1,8 +1,8 @@
-# Rabbit Tracks Journals — Design Notes
+# Rabbit Tracks Journal — Design Notes
 
 ## 1. Design Direction
 
-Rabbit Tracks Journals is designed around a straightforward research-journal experience. The interface should make it easy to start an entry, organize saved research, and return to previous work.
+Rabbit Tracks Journal is designed around a straightforward research-journal experience. The interface should make it easy to start an entry, organize saved research, and return to previous work.
 
 I'm prioritizing clear navigation, readable content, and a layout that doesn't overwhelm users with unnecessary information.
 
@@ -74,6 +74,7 @@ This page displays:
 - The saved notes and research.
 - Associated source references.
 - An Edit Entry action.
+- A Delete Entry action.
 
 Users can review their existing work and return to the shared editor when they want to make changes.
 
@@ -85,7 +86,7 @@ Questions and Discoveries display entries according to their selected categories
 
 Sources provides access to references associated with saved research.
 
-Settings provides access to basic application preferences.
+Settings is a placeholder in the first version. Preferences may be added later if there's a clear need for them.
 
 These sections follow the same overall layout and navigation structure as the rest of the application.
 
@@ -103,7 +104,7 @@ These wireframes serve as the reference for the initial frontend implementation.
 
 ## 9. Implementation Reference
 
-The initial frontend will be built to match the established wireframe using HTML, CSS, and JavaScript before transitioning into React.
+The initial frontend will be built to match the established wireframe using HTML, CSS, and JavaScript.
 
 The design should remain consistent across screens, with shared navigation and a common layout where appropriate.
 

@@ -42,9 +42,9 @@ This document records the decisions I've made while planning and building Rabbit
 
 ## 7. Node.js, Express, MongoDB Atlas, and Plain HTML/CSS/JavaScript
 
-**Decision:** Build the application with HTML, CSS, and JavaScript on the frontend, Node.js and Express on the backend, and MongoDB Atlas for storage. This replaces the React plan in Decision 2.
+**Decision:** Build the application with HTML, CSS, and JavaScript on the frontend, Node.js and Express on the backend, and MongoDB Atlas with Mongoose for storage. This replaces the React plan in Decision 2.
 
-**Why:** These are the required technologies for my EIR project. The application must show a frontend communicating with an Express API that performs full CRUD operations on a MongoDB database.
+**Why:** Research entries need to be saved permanently, so the application needs a backend and a database. The frontend will communicate with the application's own Express API to create, read, update, and delete entries in MongoDB.
 
 ## 8. Separate HTML Pages Served by Express
 

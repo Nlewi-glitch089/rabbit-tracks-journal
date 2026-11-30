@@ -1,10 +1,10 @@
-# Rabbit Tracks — User Flows
+# Rabbit Tracks Journal — User Flows
 
-This document explains how I expect someone to navigate and interact with Rabbit Tracks. I want to map out the main actions before building the individual screens so the application feels connected rather than like a collection of separate pages.
+This document explains how I expect someone to navigate and interact with Rabbit Tracks Journal. I want to map out the main actions before building the individual screens so the application feels connected rather than like a collection of separate pages.
 
 ## 1. Opening the Application
 
-When someone opens Rabbit Tracks, they land on the dashboard.
+When someone opens Rabbit Tracks Journal, they land on the dashboard.
 
 From there, they can start a new research entry, search for something they've saved, revisit recent research, or navigate to another section using the sidebar.
 
@@ -62,5 +62,9 @@ The same editor used to create entries will be used to edit them.
 ## 7. Saving Changes
 
 When a user saves an entry, the changes should be reflected wherever that entry appears, including the Research Library, Questions or Discoveries, and recent research on the dashboard.
+
+## 8. Deleting Research
+
+When a user opens an existing entry, they can also delete it. They'll be asked to confirm first. Once it's deleted, it no longer appears anywhere in the application.
 
 I'll update these flows as I work through the wireframes and decide how each interaction should behave.

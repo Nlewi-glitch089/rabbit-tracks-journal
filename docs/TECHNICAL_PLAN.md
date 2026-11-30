@@ -6,7 +6,7 @@ I'm rebuilding Rabbit Tracks Journal from the ground up, starting with the found
 
 I want to understand how each part of the application works, why it's needed, and how the pieces connect.
 
-The application uses HTML, CSS, and JavaScript on the frontend, Node.js and Express on the backend, and MongoDB Atlas for storage (see Decision 7 in `DECISIONS.md`; this replaces the earlier React plan). I'll introduce additional tools and technologies when there's a reason for them, rather than adding dependencies before I need them.
+The application uses HTML, CSS, and JavaScript on the frontend, Node.js and Express on the backend, and MongoDB Atlas with Mongoose for storage (see Decision 7 in `DECISIONS.md`; this replaces the earlier React plan). The frontend will communicate with the application's own API to create, read, update, and delete entries. I'll introduce additional tools and technologies when there's a reason for them, rather than adding dependencies before I need them.
 
 ## Application Structure
 

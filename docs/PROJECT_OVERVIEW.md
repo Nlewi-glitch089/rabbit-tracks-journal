@@ -1,14 +1,14 @@
-# Rabbit Tracks Journals — Project Overview
+# Rabbit Tracks Journal — Project Overview
 
 ## Project Description
 
-Rabbit Tracks Journals is a personal research journal designed to help people capture ideas, explore interests, organize information, and keep track of what they learn.
+Rabbit Tracks Journal is a personal research journal designed to help people capture ideas, explore interests, organize information, and keep track of what they learn.
 
 Users can create research entries, categorize them as questions or discoveries, write notes, and maintain references to sources connected to their work.
 
 The application provides a central place to organize and revisit research rather than leaving notes, links, and ideas scattered across different places.
 
-## Why I Started Rabbit Tracks Journals
+## Why I Started Rabbit Tracks Journal
 
 I wanted to create a place where people could keep track of the things they're curious about.
 
@@ -16,7 +16,7 @@ Research doesn't always follow a straight path. Someone might begin with a quest
 
 I wanted to create an application that makes it easier to document that process and keep the information organized along the way.
 
-The name Rabbit Tracks Journals reflects the idea that curiosity can lead in different directions. The application isn't limited to following rabbit holes or answering specific questions. It's intended to support a broader range of personal research and exploration.
+The name Rabbit Tracks Journal reflects the idea that curiosity can lead in different directions. The application isn't limited to following rabbit holes or answering specific questions. It's intended to support a broader range of personal research and exploration.
 
 ## The Problem I'm Addressing
 
@@ -24,13 +24,13 @@ People often collect research across different places, including documents, brow
 
 As information accumulates, it can become difficult to keep everything organized, remember where something came from, or return to research that was previously started.
 
-Rabbit Tracks Journals aims to address this by providing one place to create, organize, and revisit personal research.
+Rabbit Tracks Journal aims to address this by providing one place to create, organize, and revisit personal research.
 
 The focus is on making research easier to maintain over time rather than simply collecting information.
 
 ## Who It's For
 
-Rabbit Tracks Journals is intended for people who enjoy learning, researching, exploring ideas, or keeping track of things they want to understand better.
+Rabbit Tracks Journal is intended for people who enjoy learning, researching, exploring ideas, or keeping track of things they want to understand better.
 
 It isn't limited to academic research.
 
@@ -61,13 +61,13 @@ The planned application includes:
 - **Questions:** A view of entries categorized as questions.
 - **Discoveries:** A view of entries categorized as discoveries.
 - **Sources:** A place to review references associated with research entries.
-- **Settings:** A place for basic application preferences.
+- **Settings:** A placeholder in the first version. Preferences may be added later if there's a clear need.
 
 Questions and discoveries will use the same underlying entry structure and shared editor.
 
 ## What I Want the Experience to Feel Like
 
-I want Rabbit Tracks Journals to feel organized without being overwhelming.
+I want Rabbit Tracks Journal to feel organized without being overwhelming.
 
 Users should be able to create an entry, find previously saved research, and understand how different pieces of information fit into their personal collection.
 
@@ -77,9 +77,7 @@ I'm prioritizing clarity, usability, and a straightforward experience over addin
 
 I'm rebuilding the application from the ground up with an emphasis on understanding the implementation rather than simply producing a finished interface.
 
-My intended frontend framework is React, supported by JavaScript and CSS.
-
-I'll establish the HTML, CSS, and JavaScript fundamentals first before transitioning into React.
+The frontend is built with HTML, CSS, and JavaScript, and the backend with Node.js and Express. Research entries will be stored in MongoDB Atlas using Mongoose, and the frontend will create, read, update, and delete entries through the application's own API.
 
 I'm developing incrementally and maintaining documentation throughout the process so that technical decisions, progress, and lessons learned remain accessible.
 
@@ -91,16 +89,16 @@ I'm developing incrementally and maintaining documentation throughout the proces
 - Initial user-flow mapping.
 - Repository and documentation structure.
 - Initial HTML, CSS, and JavaScript file creation.
-
-**In progress:**
+- Node.js and Express server foundation.
 - Refining the application purpose and requirements.
 - Confirming the MVP scope.
-- Establishing the frontend development foundation.
+
+**In progress:**
+- M2 — MongoDB and API: connecting to MongoDB Atlas, creating the entry model, and building the API routes.
 
 **Not started:**
+- Establishing the frontend development foundation.
 - Frontend implementation.
-- React application setup.
 - Functional research-entry management.
-- Integration with persistent data storage.
 
 This document will be updated as the application's purpose, requirements, and implementation become more defined.

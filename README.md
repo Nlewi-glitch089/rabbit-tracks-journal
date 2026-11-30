@@ -11,6 +11,7 @@ The goal is to create a simple, organized space where research can grow over tim
 Rabbit Tracks Journal will allow users to:
 
 - Create and organize research entries.
+- Edit and delete existing entries.
 - Save questions they want to explore.
 - Record discoveries and information they've learned.
 - Keep notes connected to their research.
@@ -35,7 +36,7 @@ I'll be documenting the process as I go, including design decisions, technical c
 
 - **Frontend:** HTML, CSS, and JavaScript (separate HTML pages, no framework)
 - **Backend:** Node.js and Express
-- **Database:** MongoDB Atlas (planned; not connected yet)
+- **Database:** MongoDB Atlas with Mongoose (planned; not connected yet)
 - **Packages:** `express` (web server), `dotenv` (loads settings from `.env`)
 
 ## Getting Started

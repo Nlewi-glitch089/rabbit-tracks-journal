@@ -1,4 +1,4 @@
-# Rabbit Tracks — First Version Requirements
+# Rabbit Tracks Journal — First Version Requirements
 
 ## What I'm Building First
 
@@ -10,7 +10,7 @@ I want the first version to do these things well before I add more complicated f
 
 ### 1. Dashboard
 
-The dashboard is the first screen users see when they open Rabbit Tracks.
+The dashboard is the first screen users see when they open Rabbit Tracks Journal.
 
 It will include:
 - A welcome message.
@@ -46,21 +46,31 @@ The editor will include:
 
 Users will choose whether an entry is a question or discovery when creating or editing it.
 
-### 4. Questions
+### 4. Entry View
+
+This screen shows a single saved entry.
+
+It will include:
+- The entry title and type.
+- The notes and research.
+- The entry's source references.
+- Edit and Delete actions.
+
+### 5. Questions
 
 This screen will show research entries categorized as questions.
 
-### 5. Discoveries
+### 6. Discoveries
 
 This screen will show research entries categorized as discoveries.
 
-### 6. Sources
+### 7. Sources
 
 This screen will provide a place to review sources connected to research entries.
 
-### 7. Settings
+### 8. Settings
 
-This screen will contain basic application preferences. I'll keep it simple until there's a clear need for additional settings.
+This screen will be a placeholder in the first version. I'll keep it simple until there's a clear need for settings.
 
 ## What I'm Leaving Out of the First Version
 
@@ -74,6 +84,6 @@ I don't want to add features just because they sound interesting. These are thin
 
 ## What Needs to Work Before I Consider the First Version Usable
 
-A user should be able to create an entry, choose its type, save it, find it in the research library, open it again, and make changes.
+A user should be able to create an entry, choose its type, save it, find it in the research library, open it again, make changes, and delete it.
 
 The search and navigation should also make it possible to move around the application without getting lost.
