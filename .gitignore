@@ -1,0 +1,5 @@
+# Installed packages (recreated with `npm install`)
+node_modules/
+
+# Local environment variables (contains real credentials, never commit)
+.env

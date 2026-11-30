@@ -1,6 +1,6 @@
-# Rabbit Tracks — Development Decisions
+# Rabbit Tracks Journal — Development Decisions
 
-This document records the decisions I've made while planning and building Rabbit Tracks. I want to keep track of why I chose a particular approach, especially when a decision affects how the application is organized or how users interact with it.
+This document records the decisions I've made while planning and building Rabbit Tracks Journal. I want to keep track of why I chose a particular approach, especially when a decision affects how the application is organized or how users interact with it.
 
 ## 1. Rebuilding the Application
 
@@ -9,6 +9,8 @@ This document records the decisions I've made while planning and building Rabbit
 **Why:** I want a clean foundation where I understand how the project is organized and how each part works. I'm keeping the original concept, but I'm not carrying the old implementation forward as the foundation for this version.
 
 ## 2. Using React
+
+> **Superseded by Decision 7.** Kept here as a record of the original plan.
 
 **Decision:** Use React for the frontend.
 
@@ -38,4 +40,22 @@ This document records the decisions I've made while planning and building Rabbit
 
 **Why:** The dashboard should help users continue their research. I would rather use that space for recent entries and useful actions than numbers that aren't necessary to the main experience.
 
-I'll add to this document whenever I make another decision that changes the direction, structure, or behavior of Rabbit Tracks.
+## 7. Node.js, Express, MongoDB Atlas, and Plain HTML/CSS/JavaScript
+
+**Decision:** Build the application with HTML, CSS, and JavaScript on the frontend, Node.js and Express on the backend, and MongoDB Atlas for storage. This replaces the React plan in Decision 2.
+
+**Why:** These are the required technologies for my EIR project. The application must show a frontend communicating with an Express API that performs full CRUD operations on a MongoDB database.
+
+## 8. Separate HTML Pages Served by Express
+
+**Decision:** Each screen is its own HTML file in `public/`. Express serves both these files and the API from one server.
+
+**Why:** Each page maps directly to a screen, so there's no client-side router to build or explain, and the browser's Back button works normally. Running everything from one server means one start command and no cross-origin setup. The trade-off is that the sidebar markup is repeated on each page.
+
+## 9. Application Name
+
+**Decision:** The application is named **Rabbit Tracks Journal**, matching the repository name.
+
+**Why:** Earlier documents alternated between "Rabbit Tracks" and "Rabbit Tracks Journals." One consistent name avoids confusion. The name is inspired by *Alice in Wonderland*.
+
+I'll add to this document whenever I make another decision that changes the direction, structure, or behavior of Rabbit Tracks Journal.
