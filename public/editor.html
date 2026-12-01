@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Research Entry — Rabbit Tracks Journal</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Shared sidebar: the same markup is repeated on every page (see Decision 8) -->
+  <aside class="sidebar">
+    <p class="app-name">Rabbit Tracks Journal</p>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/library.html">Research Library</a></li>
+        <li><a href="/library.html?type=question">Questions</a></li>
+        <li><a href="/library.html?type=discovery">Discoveries</a></li>
+        <li><a href="/sources.html">Sources</a></li>
+        <li class="nav-settings"><a href="/settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Shared editor for creating and editing entries.
+       editor.html creates a new entry; editor.html?id=<entry id> edits an existing one. -->
+  <main class="content">
+    <h1>New Research Entry</h1>
+
+    <!-- Loading, save, and error messages appear here -->
+    <p id="form-message" class="form-message" role="alert" hidden></p>
+
+    <!-- novalidate: editor.js checks the fields and shows its own messages -->
+    <form id="entry-form" class="entry-form" novalidate>
+      <div class="field">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" required aria-describedby="title-error">
+        <p id="title-error" class="field-error" hidden></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>Type</legend>
+        <div class="choice-group">
+          <label><input type="radio" name="type" value="question" required> Question</label>
+          <label><input type="radio" name="type" value="discovery"> Discovery</label>
+        </div>
+        <p id="type-error" class="field-error" hidden></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" rows="10"></textarea>
+      </div>
+
+      <fieldset class="field">
+        <legend>Sources</legend>
+        <p class="hint">Each source needs a title. The URL is optional.</p>
+        <div id="source-list"></div>
+        <p id="sources-error" class="field-error" hidden></p>
+        <button type="button" id="add-source" class="button button-secondary">Add source</button>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" id="save-button" class="button">Save</button>
+        <a id="cancel-link" class="button button-secondary" href="/">Cancel</a>
+      </div>
+    </form>
+
+    <!-- Copied by editor.js each time a source is added -->
+    <template id="source-row-template">
+      <div class="source-row">
+        <label>Source title <input type="text" class="source-title"></label>
+        <label>URL <input type="url" class="source-url"></label>
+        <button type="button" class="button button-secondary remove-source">Remove</button>
+      </div>
+    </template>
+  </main>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/editor.js"></script>
+</body>
+</html>

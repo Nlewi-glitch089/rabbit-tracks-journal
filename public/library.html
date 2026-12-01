@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Library — Rabbit Tracks Journal</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Shared sidebar: the same markup is repeated on every page (see Decision 8) -->
+  <aside class="sidebar">
+    <p class="app-name">Rabbit Tracks Journal</p>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/library.html">Research Library</a></li>
+        <li><a href="/library.html?type=question">Questions</a></li>
+        <li><a href="/library.html?type=discovery">Discoveries</a></li>
+        <li><a href="/sources.html">Sources</a></li>
+        <li class="nav-settings"><a href="/settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- This page is also used for Questions and Discoveries (?type=question / ?type=discovery).
+       library.js changes the heading to match. -->
+  <main class="content">
+    <h1>Research Library</h1>
+
+    <!-- Searches the entries already loaded on this page (library.js) -->
+    <div class="search">
+      <label for="search-input">Search</label>
+      <div class="search-row">
+        <input type="search" id="search-input" autocomplete="off">
+        <button type="button" id="clear-search" class="button button-secondary" hidden>Clear</button>
+      </div>
+    </div>
+
+    <!-- Loading, empty, no-match, and error messages appear here -->
+    <p id="library-message" class="form-message" role="status" hidden></p>
+
+    <!-- library.js fills this list with entries from the API -->
+    <ul id="entry-list" class="entry-list"></ul>
+  </main>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/entry-list.js"></script>
+  <script src="/js/library.js"></script>
+</body>
+</html>

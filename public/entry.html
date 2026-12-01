@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Entry — Rabbit Tracks Journal</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Shared sidebar: the same markup is repeated on every page (see Decision 8) -->
+  <aside class="sidebar">
+    <p class="app-name">Rabbit Tracks Journal</p>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/library.html">Research Library</a></li>
+        <li><a href="/library.html?type=question">Questions</a></li>
+        <li><a href="/library.html?type=discovery">Discoveries</a></li>
+        <li><a href="/sources.html">Sources</a></li>
+        <li class="nav-settings"><a href="/settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Entry View: entry.html?id=<entry id> shows one saved entry -->
+  <main class="content">
+    <h1 id="entry-title">Research Entry</h1>
+
+    <!-- Loading, delete, and error messages appear here -->
+    <p id="entry-message" class="form-message" role="status" hidden></p>
+
+    <!-- Hidden until entry.js has loaded the entry -->
+    <div id="entry-details" hidden>
+      <p class="entry-meta">
+        <span id="entry-type" class="type-label"></span>
+        <span id="entry-dates"></span>
+      </p>
+
+      <section class="entry-section">
+        <h2>Notes</h2>
+        <div id="entry-notes" class="entry-notes"></div>
+      </section>
+
+      <section class="entry-section">
+        <h2>Sources</h2>
+        <ul id="entry-sources" class="source-list"></ul>
+      </section>
+
+      <div class="form-actions">
+        <a id="edit-link" class="button" href="/editor.html">Edit Entry</a>
+        <button type="button" id="delete-button" class="button button-danger">Delete Entry</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/source-item.js"></script>
+  <script src="/js/entry.js"></script>
+</body>
+</html>

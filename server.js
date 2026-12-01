@@ -8,6 +8,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path");
 const entryRoutes = require("./routes/entries");
+const initSampleEntries = require("./data/init-sample-entries");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,15 +29,28 @@ app.use(express.json());
 // API routes for research entries
 app.use("/api/entries", entryRoutes);
 
-// Connect to MongoDB before starting the server
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => {
-    console.log("Connected to MongoDB!");
-
-    app.listen(PORT, () => {
-      console.log(`Rabbit Tracks Journal running at http://localhost:${PORT}`);
-    });
-  })
-  .catch((error) => {
+// Startup: connect to MongoDB, set up the sample entries if needed, then accept requests.
+// If any step fails, log it and exit with code 1, so the app never runs half-ready
+// (and hosts like Render see the failure and restart it).
+async function start() {
+  try {
+    await mongoose.connect(process.env.MONGODB_URI);
+    console.log(`Connected to MongoDB (database "${mongoose.connection.name}")!`);
+  } catch (error) {
     console.error("MongoDB connection failed:", error.message);
+    process.exit(1);
+  }
+
+  try {
+    await initSampleEntries();
+  } catch (error) {
+    console.error("Setting up sample entries failed:", error.message);
+    process.exit(1);
+  }
+
+  app.listen(PORT, () => {
+    console.log(`Rabbit Tracks Journal running at http://localhost:${PORT}`);
   });
+}
+
+start();

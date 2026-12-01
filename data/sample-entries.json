@@ -1,0 +1,166 @@
+[
+  {
+    "_id": "64656d6f0000000000000001",
+    "title": "How much hay does a rabbit actually need each day?",
+    "type": "question",
+    "createdDaysAgo": 4,
+    "updatedDaysAgo": 0,
+    "notes": "I assumed pellets were a rabbit's main food, but every care guide I've checked puts hay first.\n\nWhat I've found so far:\n- The RSPCA says to give a \"rabbit-sized\" bundle of good-quality hay every day, as big as the rabbit itself. The Scottish Government's welfare guidance gives the same rule, and says it's per rabbit, so two rabbits need two bundles.\n- The percentages don't quite match. The RSPCA says hay and grass should be about 85% of the diet (leafy greens about 10%, pellets about 5%). The Scottish Government says at least 80%.\n- Hay isn't just filler. Chewing it wears down their teeth, which never stop growing, and the fibre keeps their digestive system working.\n\nNext: what makes hay \"good quality\"?",
+    "sources": [
+      {
+        "title": "What do rabbits eat? Rabbit diet advice — RSPCA",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet"
+      },
+      {
+        "title": "Section 4: The need for a suitable diet — Pet rabbit welfare guidance, Scottish Government",
+        "url": "https://www.gov.scot/publications/pet-rabbit-welfare-guidance/pages/5/"
+      }
+    ]
+  },
+  {
+    "_id": "64656d6f0000000000000002",
+    "title": "What's the difference between a rabbit and a hare?",
+    "type": "question",
+    "createdDaysAgo": 1,
+    "updatedDaysAgo": 1,
+    "notes": "I always thought hares were just bigger rabbits. They're related, but they live very differently.\n\n- Size: the RSPCA says rabbits are about half the size of fully grown hares. Hares also have longer legs and longer ears with black tips.\n- Homes: rabbits dig underground burrows. Hares don't burrow. They shelter above ground in shallow dips called \"forms\".\n- Babies: rabbit kits are born blind and without fur and stay in the burrow until about three weeks old. Leverets (baby hares) are born fully furred with their eyes open.\n\nMy guess is the baby difference goes with the homes: a burrow protects helpless babies, but a leveret out in the open has to be ready from the start. I haven't found a source that says this yet.",
+    "sources": [
+      {
+        "title": "Rabbits and Hares — RSPCA",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/wildlife/rabbits"
+      },
+      {
+        "title": "Brown hare — The Wildlife Trusts",
+        "url": "https://www.wildlifetrusts.org/wildlife-explorer/mammals/brown-hare"
+      },
+      {
+        "title": "Hare — Scottish SPCA",
+        "url": "https://www.scottishspca.org/advice/hare/"
+      }
+    ]
+  },
+  {
+    "_id": "64656d6f0000000000000003",
+    "title": "What does it mean when a rabbit thumps?",
+    "type": "question",
+    "createdDaysAgo": 8,
+    "updatedDaysAgo": 2,
+    "notes": "A thump is a rabbit stomping one or both back legs on the ground, and it's loud.\n\n- The Scottish SPCA says it's mostly a warning. Rabbits instinctively warn others when they feel threatened, and loud noises, unfamiliar smells or sudden movements can set it off.\n- It isn't always fear. The same page says rabbits may thump when they're annoyed (not wanting to be picked up, or dinner running late), or to show something is wrong, like pain or illness.\n- PDSA says the warning was originally meant for other rabbits nearby.\n- The RSPCA's behaviour guide lists thumping under \"An angry or very unhappy rabbit\", along with tense facial muscles and a raised tail.\n\nSo it depends on context. Next: which other body language tells fear apart from annoyance?",
+    "sources": [
+      {
+        "title": "Why Do Rabbits Thump? — Scottish SPCA",
+        "url": "https://www.scottishspca.org/advice/rabbits/why-do-rabbits-thump/"
+      },
+      {
+        "title": "Rabbit body language — PDSA",
+        "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/rabbits/rabbit-body-language"
+      },
+      {
+        "title": "Rabbit Behaviour & Body Language — RSPCA",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/behaviour/understanding"
+      }
+    ]
+  },
+  {
+    "_id": "64656d6f0000000000000004",
+    "title": "A \"binky\" means a rabbit is happy",
+    "type": "discovery",
+    "createdDaysAgo": 3,
+    "updatedDaysAgo": 3,
+    "notes": "Found the name for the jump-and-twist move: a binky.\n\nPDSA describes it as a rabbit hopping in the air, twisting a little, then landing back on the ground, and says rabbits do it when they're happy. The RSPCA's behaviour guide doesn't use the word, but describes the same move under \"A happy rabbit\": all four paws off the ground, with a twist in mid-air before landing.\n\nIt's a nice contrast with thumping, which is on the unhappy side of the same guide.",
+    "sources": [
+      {
+        "title": "Rabbit body language — PDSA",
+        "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/rabbits/rabbit-body-language"
+      },
+      {
+        "title": "Rabbit Behaviour & Body Language — RSPCA",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/behaviour/understanding"
+      }
+    ]
+  },
+  {
+    "_id": "64656d6f0000000000000005",
+    "title": "Rabbits eat some of their own droppings, on purpose",
+    "type": "discovery",
+    "createdDaysAgo": 5,
+    "updatedDaysAgo": 5,
+    "notes": "This sounded like a myth, but it's normal and important.\n\nRabbits make two kinds of droppings: hard, dry pellets and softer ones called caecotrophs. They eat the caecotrophs straight from their bottom, so the food goes through their gut a second time and they get the remaining nutrients out. The Scottish Government's guidance says caecotrophs contain essential vitamins and protein, and rabbits shouldn't be stopped from eating them.\n\nPDSA says owners rarely see it happen because it mostly happens at night.\n\nWorth remembering: the RSPCA says sticky droppings in bedding or stuck to a rabbit's fur can be a sign it isn't eating them.",
+    "sources": [
+      {
+        "title": "What do rabbits eat? Rabbit diet advice — RSPCA",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet"
+      },
+      {
+        "title": "Section 4: The need for a suitable diet — Pet rabbit welfare guidance, Scottish Government",
+        "url": "https://www.gov.scot/publications/pet-rabbit-welfare-guidance/pages/5/"
+      },
+      {
+        "title": "Diarrhoea in rabbits — PDSA",
+        "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/diarrhoea-in-rabbits"
+      }
+    ]
+  },
+  {
+    "_id": "64656d6f0000000000000006",
+    "title": "Carrots aren't actually good rabbit food",
+    "type": "discovery",
+    "createdDaysAgo": 6,
+    "updatedDaysAgo": 6,
+    "notes": "The cartoon image is wrong. The RSPCA says carrots aren't the best food for rabbits. They're high in sugar and often contribute to weight gain and digestive problems. It suggests giving carrot tops (the leafy part) as part of their greens instead.\n\nPDSA's rabbit myths page agrees: a little carrot is fine as an occasional treat, but it shouldn't be part of their main diet.\n\nWhere the idea came from: the Toronto Humane Society says cartoons and children's stories, with Bugs Bunny as the famous example, helped make carrots seem like the food rabbits eat most.\n\nThis ties back to my hay question. Most of the diet should be hay.",
+    "sources": [
+      {
+        "title": "What do rabbits eat? Rabbit diet advice — RSPCA",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet"
+      },
+      {
+        "title": "De-bunking rabbit myths — PDSA",
+        "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/rabbits/rabbit-myths"
+      },
+      {
+        "title": "Do Rabbits Really Love Carrots? What They Should Eat Instead — Toronto Humane Society",
+        "url": "https://www.torontohumanesociety.com/do-rabbits-really-love-carrots-what-they-should-eat-instead/"
+      }
+    ]
+  },
+  {
+    "_id": "64656d6f0000000000000007",
+    "title": "Rabbits are lagomorphs, not rodents",
+    "type": "discovery",
+    "createdDaysAgo": 10,
+    "updatedDaysAgo": 9,
+    "notes": "I'd always grouped rabbits with rodents. They're actually in a separate order, Lagomorpha, along with hares and pikas.\n\nThe clearest difference is the teeth. Lagomorphs have four upper incisors: a large front pair, and a small \"peg\" tooth hidden right behind each one. Rodents never have more than two upper incisors.\n\nBoth groups have incisors that keep growing throughout their lives, which is why chewing matters so much for pet rabbits (see my hay question).",
+    "sources": [
+      {
+        "title": "Lagomorpha (hares, pikas, and rabbits) — Animal Diversity Web, University of Michigan",
+        "url": "https://animaldiversity.org/accounts/Lagomorpha/"
+      },
+      {
+        "title": "Lagomorpha — University of Texas at El Paso, Laboratory for Environmental Biology",
+        "url": "https://www.utep.edu/leb/pleistnm/taxamamm/lagomorpha.htm"
+      }
+    ]
+  },
+  {
+    "_id": "64656d6f0000000000000008",
+    "title": "How did rabbits take over Australia?",
+    "type": "question",
+    "createdDaysAgo": 14,
+    "updatedDaysAgo": 12,
+    "notes": "What I've found so far:\n- On Christmas Day 1859, about two dozen rabbits arrived from England for Thomas Austin, who released them on his Barwon Park estate near Geelong.\n- A University of Cambridge DNA study found that this single introduction caused the invasion. Rabbits spread about 100 km a year and crossed the entire continent within 50 years. It calls this the fastest colonisation by an introduced mammal ever recorded.\n- CSIRO says Western Australia started building long fences in 1901 to keep them out, but by 1920 there were an estimated 10 billion rabbits.\n- Myxomatosis was the first biological control. ANU says CSIRO trials spread it as an epidemic from late 1950, and CSIRO says it cut numbers by an estimated 95% in some areas. Calicivirus testing began on Wardang Island in 1995, and flies carried the virus to the mainland.\n- Today there are around 200 million, and CSIRO says they threaten over 300 native species.\n\nStill unclear: sources say how many rabbits arrived, but not exactly how many Austin released.",
+    "sources": [
+      {
+        "title": "Why the humble rabbit might be Australias worst introduced species — CSIRO",
+        "url": "https://www.csiro.au/en/news/All/Articles/2026/October/Why-the-humble-rabbit-might-be-Australias-worst-introduced-species"
+      },
+      {
+        "title": "DNA profiling solves Australian rabbit plague puzzle — University of Cambridge",
+        "url": "https://www.cam.ac.uk/stories/dna-profiling-solves-australia-rabbit-plague-puzzle"
+      },
+      {
+        "title": "Life sentences: Australia's rabbits — Australian National University",
+        "url": "https://www.anu.edu.au/news/all-news/life-sentences-australias-rabbits"
+      }
+    ]
+  }
+]

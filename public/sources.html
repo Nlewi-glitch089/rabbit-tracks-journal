@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sources — Rabbit Tracks Journal</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Shared sidebar: the same markup is repeated on every page (see Decision 8) -->
+  <aside class="sidebar">
+    <p class="app-name">Rabbit Tracks Journal</p>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/library.html">Research Library</a></li>
+        <li><a href="/library.html?type=question">Questions</a></li>
+        <li><a href="/library.html?type=discovery">Discoveries</a></li>
+        <li><a href="/sources.html">Sources</a></li>
+        <li class="nav-settings"><a href="/settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <h1>Sources</h1>
+    <p>Every source from your research entries.</p>
+
+    <!-- Loading, empty, and error messages appear here -->
+    <p id="sources-message" class="form-message" role="status" hidden></p>
+
+    <!-- sources.js fills this list with the sources from every entry -->
+    <ul id="source-list" class="entry-list all-sources"></ul>
+  </main>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/source-item.js"></script>
+  <script src="/js/sources.js"></script>
+</body>
+</html>

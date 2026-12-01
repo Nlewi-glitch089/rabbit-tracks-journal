@@ -3,3 +3,6 @@ node_modules/
 
 # Local environment variables (contains real credentials, never commit)
 .env
+
+# Learning plan
+docs/LEARNING_PLAN.md

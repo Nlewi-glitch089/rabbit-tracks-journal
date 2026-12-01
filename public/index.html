@@ -3,11 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rabbit Tracks Journal</title>
+  <title>Dashboard — Rabbit Tracks Journal</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <!-- Temporary placeholder (M1). Replaced by the Dashboard in a later milestone. -->
-  <h1>Rabbit Tracks Journal</h1>
-  <p>The Express server is running and serving files from <code>public/</code>.</p>
+  <!-- Shared sidebar: the same markup is repeated on every page (see Decision 8) -->
+  <aside class="sidebar">
+    <p class="app-name">Rabbit Tracks Journal</p>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/library.html">Research Library</a></li>
+        <li><a href="/library.html?type=question">Questions</a></li>
+        <li><a href="/library.html?type=discovery">Discoveries</a></li>
+        <li><a href="/sources.html">Sources</a></li>
+        <li class="nav-settings"><a href="/settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <h1>Dashboard</h1>
+    <p>Welcome back to Rabbit Tracks Journal.</p>
+
+    <!-- Searches all entries loaded on this page (dashboard.js) -->
+    <div class="search">
+      <label for="search-input">Search</label>
+      <div class="search-row">
+        <input type="search" id="search-input" placeholder="Search entries by title or notes" autocomplete="off">
+        <button type="button" id="clear-search" class="button button-secondary" hidden>Clear</button>
+      </div>
+    </div>
+
+    <p class="dashboard-actions">
+      <a class="button" href="/editor.html">New Research Entry</a>
+    </p>
+
+    <!-- Shows the most recently updated entries, or search results while searching -->
+    <section class="dashboard-section">
+      <div class="section-header">
+        <h2 id="dashboard-list-heading">Recently Updated Research</h2>
+        <a href="/library.html">View All</a>
+      </div>
+      <p id="dashboard-message" class="form-message" role="status" hidden></p>
+      <ul id="dashboard-list" class="entry-list"></ul>
+    </section>
+  </main>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/entry-list.js"></script>
+  <script src="/js/dashboard.js"></script>
 </body>
 </html>
