@@ -8,6 +8,8 @@ When someone opens Rabbit Tracks Journal, they land on the dashboard.
 
 From there, they can start a new research entry, search for something they've saved, revisit recent research, or navigate to another section using the sidebar.
 
+The application starts with eight sample research entries, so the dashboard isn't empty the first time someone opens it.
+
 ## 2. Creating a Research Entry
 
 When someone clicks **New Research Entry**, they are taken to a dedicated editor page.
@@ -43,7 +45,7 @@ Selecting an entry opens it so the user can read or edit its contents.
 
 ## 4. Searching
 
-The dashboard and research library will provide access to search.
+The dashboard and research library both have a search box. It searches entry titles and notes as the user types. In Questions or Discoveries, it only searches that type.
 
 Users should be able to search through their saved research and find the entry they're looking for.
 
@@ -51,13 +53,17 @@ Users should be able to search through their saved research and find the entry t
 
 Users can associate sources with their research entries.
 
-The Sources section will provide a place to review those references without having to search through every individual entry.
+The Sources page lists every source from every entry in one place, newest entry first, so users can review their references without opening each entry. Each source shows its address, and a "From:" link opens the entry it belongs to.
+
+**User flow:**
+
+Sidebar → Sources → "From:" link → Entry View
 
 ## 6. Editing Existing Research
 
 When a user opens an existing entry, they should be able to review its contents and make changes.
 
-The same editor used to create entries will be used to edit them.
+The same editor used to create entries will be used to edit them. After saving or canceling an edit, the user returns to that entry's page.
 
 ## 7. Saving Changes
 

@@ -10,7 +10,7 @@ This document records the decisions I've made while planning and building Rabbit
 
 ## 2. Using React
 
-> **Superseded by Decision 7.** Kept here as a record of the original plan.
+> **Superseded by Decision 7.** Kept here as a record of the original plan. Migrating the frontend to React is now planned as later work (see `TECHNICAL_PLAN.md`). It isn't part of the current application.
 
 **Decision:** Use React for the frontend.
 
@@ -57,5 +57,23 @@ This document records the decisions I've made while planning and building Rabbit
 **Decision:** The application is named **Rabbit Tracks Journal**, matching the repository name.
 
 **Why:** Earlier documents alternated between "Rabbit Tracks" and "Rabbit Tracks Journals." One consistent name avoids confusion. The name is inspired by *Alice in Wonderland*.
+
+## 10. Sample Entries Set Up on Startup
+
+**Decision:** The server adds eight sample research entries (`data/sample-entries.json`) automatically the first time it starts on a database, instead of through a command I have to run.
+
+**Why:** The application should open with meaningful content without a setup step to remember before presenting. Setup runs once per database: a record in the `app_state` collection marks it as done, so sample entries I edit or delete aren't restored on later startups. Samples are only inserted, never updated, and their fixed IDs prevent duplicates.
+
+## 11. Existing Data Is Left Alone
+
+**Decision:** If a database already has entries other than the samples, the samples aren't added. The only entry setup ever removes is the old M2 test entry, and only when both its ID and its exact placeholder notes match.
+
+**Why:** Sample entries shouldn't mix into or replace someone's own research. The M2 test entry was development placeholder content, so it's the one exception.
+
+## 12. One Database Setting
+
+**Decision:** The application uses the database in `MONGODB_URI` (MongoDB's default database name), with no separate setting for demo or deployed data.
+
+**Why:** I don't want to switch databases before presenting or configure a different one for each environment. The trade-off is that wherever the same connection string is used, the entries are shared.
 
 I'll add to this document whenever I make another decision that changes the direction, structure, or behavior of Rabbit Tracks Journal.

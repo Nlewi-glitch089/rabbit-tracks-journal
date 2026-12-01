@@ -54,16 +54,18 @@ The application will focus on five main activities:
 
 ## Main Application Areas
 
-The planned application includes:
+The application includes:
 
 - **Dashboard:** A starting point with recent research, search, and access to new entries.
 - **Research Library:** A central location for browsing saved entries.
 - **Questions:** A view of entries categorized as questions.
 - **Discoveries:** A view of entries categorized as discoveries.
-- **Sources:** A place to review references associated with research entries.
+- **Sources:** Every source from every entry in one list, each linked back to the entry it belongs to.
 - **Settings:** A placeholder in the first version. Preferences may be added later if there's a clear need.
 
-Questions and discoveries will use the same underlying entry structure and shared editor.
+Questions and discoveries use the same underlying entry structure and shared editor.
+
+The application starts with eight sample research entries about rabbits, so it isn't empty the first time it's opened. They behave like any other entry.
 
 ## What I Want the Experience to Feel Like
 
@@ -77,7 +79,7 @@ I'm prioritizing clarity, usability, and a straightforward experience over addin
 
 I'm rebuilding the application from the ground up with an emphasis on understanding the implementation rather than simply producing a finished interface.
 
-The frontend is built with HTML, CSS, and JavaScript, and the backend with Node.js and Express. Research entries will be stored in MongoDB Atlas using Mongoose, and the frontend will create, read, update, and delete entries through the application's own API.
+The frontend is built with HTML, CSS, and JavaScript, and the backend with Node.js and Express. Research entries are stored in MongoDB Atlas using Mongoose, and the frontend creates, reads, updates, and deletes entries through the application's own API.
 
 I'm developing incrementally and maintaining documentation throughout the process so that technical decisions, progress, and lessons learned remain accessible.
 
@@ -92,13 +94,18 @@ I'm developing incrementally and maintaining documentation throughout the proces
 - Node.js and Express server foundation.
 - Refining the application purpose and requirements.
 - Confirming the MVP scope.
+- M2 — MongoDB and API: database connection, entry model, and API routes for creating, reading, updating, and deleting entries.
+- M3 — Application layout: shared sidebar navigation, colors, typography, and narrow-screen layout.
+- M4 — Research entry editor: creating and editing entries from the frontend, with validation messages.
+- M5 — Research Library and Entry View: listing entries, Questions/Discoveries filtering, viewing one entry, and deleting entries.
+- M6 — Dashboard and search: recently updated entries on the Dashboard, and search on the Dashboard and Research Library.
+- M7 — Sources page, responsive pass, and sample entries: all sources in one list, layout fixes for narrow screens and long text, and eight sample entries set up automatically on startup.
 
-**In progress:**
-- M2 — MongoDB and API: connecting to MongoDB Atlas, creating the entry model, and building the API routes.
-
-**Not started:**
-- Establishing the frontend development foundation.
-- Frontend implementation.
-- Functional research-entry management.
+**Still to come, in this order:**
+- The remaining foundation work.
+- Migrating the frontend to React.
+- CSS and visual design work.
+- Final testing.
+- Deploying to Render, as the last stage.
 
 This document will be updated as the application's purpose, requirements, and implementation become more defined.
