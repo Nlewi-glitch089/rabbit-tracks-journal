@@ -144,6 +144,9 @@ form.addEventListener("submit", async (event) => {
       showFormMessage(`The entry couldn't be saved: ${error.message}`);
     } else if (error.status === 404) {
       showFormMessage("This entry no longer exists, so it couldn't be saved.");
+    } else if (error.status === 413) {
+      // express.json() refuses request bodies over 100kb
+      showFormMessage("This entry is too large to save. Try shortening the notes.");
     } else {
       showFormMessage("The entry couldn't be saved. Check that the server is running and try again.");
     }

@@ -30,9 +30,9 @@ I'm rebuilding Rabbit Tracks Journal from the ground up. I'm using this version 
 - Sources page: every source from every entry in one list, each linked back to its entry.
 - Responsive layout checked on every page at widths from 320px to 1440px.
 - Eight sample research entries that are set up automatically the first time the server starts.
+- Foundation fixes: every API error is returned as JSON, and the API refuses null notes or sources.
 
 **Still to come, in this order:**
-- The remaining foundation work.
 - Migrating the frontend to React.
 - CSS and visual design work.
 - Final testing.
@@ -116,7 +116,7 @@ There's no login, so anyone who can open the deployed app can add, edit, or dele
 
 ## API
 
-All routes return JSON. Errors return `{ "error": "message" }`.
+All routes return JSON. Errors return `{ "error": "message" }`. This includes requests to an unknown `/api` address (404), request bodies that aren't valid JSON (400), and request bodies over 100kb (413).
 
 | Method | Route | Purpose | Responses |
 | --- | --- | --- | --- |
@@ -126,7 +126,7 @@ All routes return JSON. Errors return `{ "error": "message" }`.
 | PUT | `/api/entries/:id` | Update an entry (fields left out stay the same) | 200, 400 invalid ID or data, 404 not found |
 | DELETE | `/api/entries/:id` | Permanently delete an entry | 200, 400 invalid ID, 404 not found |
 
-An entry has a `title` (required), `type` (`"question"` or `"discovery"`, required), `notes`, and `sources` (each with a required `title` and an optional `url`). `createdAt` and `updatedAt` are added automatically.
+An entry has a `title` (required), `type` (`"question"` or `"discovery"`, required), `notes`, and `sources` (each with a required `title` and an optional `url`). `notes` and `sources` can be left out, but not set to `null`. `createdAt` and `updatedAt` are added automatically.
 
 ## Project Structure
 

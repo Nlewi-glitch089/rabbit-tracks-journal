@@ -13,7 +13,7 @@ The application uses HTML, CSS, and JavaScript on the frontend, Node.js and Expr
 I'm keeping the project structure straightforward.
 
 **In place now:**
-- `server.js` connects to MongoDB Atlas, sets up the sample entries, then starts the Express server, serves the frontend, and mounts the API routes. If the connection or the sample setup fails, it logs the error and exits with code 1 instead of starting.
+- `server.js` connects to MongoDB Atlas, sets up the sample entries, then starts the Express server, serves the frontend, and mounts the API routes. If the connection or the sample setup fails, it logs the error and exits with code 1 instead of starting. It also returns JSON for unknown `/api` addresses and for request errors (like badly formatted JSON), instead of Express's HTML error pages.
 - `models/Entry.js` defines the shape and validation of a research entry (Mongoose).
 - `routes/entries.js` contains the API routes for creating, reading, updating, and deleting entries.
 - `data/` holds the eight sample entries (`sample-entries.json`) and `init-sample-entries.js`, which sets them up on startup (see Sample Entries below).
@@ -32,6 +32,7 @@ Each research entry is one document in the `entries` collection:
 - `title` (required) and `type` (`question` or `discovery`, required)
 - `notes`
 - `sources`: a list stored inside the entry, each with a `title` (required) and an optional `url`
+- `notes` and `sources` are optional but can't be `null`, because the pages expect text and a list
 - `createdAt` and `updatedAt`, added automatically
 
 Sources are stored inside their entry because each one belongs to a single entry and is deleted with it.
@@ -63,7 +64,7 @@ I'll build the application in stages:
 5. Build the Entry View (with delete) and the Research Library, including Questions/Discoveries filtering. *(Completed)*
 6. Add dashboard data and search. *(Completed)*
 7. Add the Sources and Settings screens, responsive styling, and sample entries set up on startup. *(Completed)*
-8. Finish the remaining foundation work.
+8. Finish the remaining foundation work. *(Completed)*
 9. Migrate the frontend to React.
 10. CSS and visual design work.
 11. Final testing: test the application and fix problems.

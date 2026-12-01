@@ -80,7 +80,7 @@ Tested every route with `curl`, including invalid IDs, missing entries, and inva
 
 **Known issues:**
 
-- Sending badly formatted JSON returns Express's default HTML error page instead of a JSON error message.
+- Sending badly formatted JSON returns Express's default HTML error page instead of a JSON error message. *(Fixed in Stage 8.)*
 - A test entry ("Why do rabbits thump their feet?") from testing is still in the database. *(Removed in M7.)*
 
 ---
@@ -229,11 +229,30 @@ Everything passed. I haven't tested other browsers, screen readers, or a Render 
 
 ---
 
+## Stage 8 — Finishing the Foundation
+
+**Status:** Completed
+
+**What I worked on:**
+
+Before starting React, I went through the app looking for real problems instead of new features. I found three:
+
+- Some API errors came back as Express's HTML error pages: badly formatted JSON (the M2 known issue), request bodies over 100kb, and unknown `/api` addresses. The first two pages also showed a stack trace with my local file paths. `server.js` now has a JSON 404 for unknown `/api` addresses and an error handler that returns `{ "error": ... }`, and the editor says when an entry is too large to save instead of telling me to check the server.
+- The API accepted `notes: null` and `sources: null`. The frontend never sends that, but one entry like it broke the library, Questions, Discoveries, Sources, and that entry's view and editor, all with a "check that the server is running" message. The model now rejects `null` for both with a 400.
+- `library.html?type=toString` showed "function toString() { [native code] }" as the heading, because `headings[type]` also finds built-in object names. `library.js` now only accepts `question` and `discovery`.
+
+I also fixed two outdated comments in `server.js` and `.env.example`.
+
+**Testing:**
+
+All against throwaway databases. Ran the M7 regression suite before and after the changes (132 passing both times, with `test` unchanged), checked every API error case with `curl`, and ran 27 new headless Chrome checks for the library `?type=` values, the too-large message, and a source saved with `url: null`.
+
+---
+
 ## What's Next
 
 In this order:
 
-- Finish the remaining foundation work.
 - Migrate the frontend to React.
 - CSS and visual design work.
 - Final testing.

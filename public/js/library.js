@@ -5,7 +5,12 @@
 
 // Read the query string, e.g. "?type=question" -> "question"
 const params = new URLSearchParams(window.location.search);
-const type = params.get("type"); // "question", "discovery", or null
+const requestedType = params.get("type");
+
+// "question" or "discovery"; anything else (or no type) becomes null, the full library.
+// Checking the two names directly matters: a lookup like headings[type] would also find
+// names every object has built in, so ?type=toString would show "function toString()…".
+const type = requestedType === "question" || requestedType === "discovery" ? requestedType : null;
 
 const headings = {
   question: "Questions",

@@ -100,9 +100,9 @@ I'm developing incrementally and maintaining documentation throughout the proces
 - M5 — Research Library and Entry View: listing entries, Questions/Discoveries filtering, viewing one entry, and deleting entries.
 - M6 — Dashboard and search: recently updated entries on the Dashboard, and search on the Dashboard and Research Library.
 - M7 — Sources page, responsive pass, and sample entries: all sources in one list, layout fixes for narrow screens and long text, and eight sample entries set up automatically on startup.
+- Stage 8 — Foundation fixes: JSON error responses for the whole API, entries can't be saved with empty (null) notes or sources, and the library ignores unknown `?type=` values.
 
 **Still to come, in this order:**
-- The remaining foundation work.
 - Migrating the frontend to React.
 - CSS and visual design work.
 - Final testing.
