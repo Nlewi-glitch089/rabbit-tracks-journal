@@ -249,14 +249,75 @@ All against throwaway databases. Ran the M7 regression suite before and after th
 
 ---
 
+## Stage 9 — React Migration
+
+**Status:** In progress (Steps 0–3 done, Steps 4–6 to go)
+
+I'm moving the frontend to React one screen at a time, as a single-page app built with Vite and React Router. Express keeps serving the original `public/` app until every screen is migrated. I test each React screen against the original page with the same throwaway data, on the Vite dev server and on the built app, and compare full-page screenshots at widths from 320 to 1440px.
+
+### Step 0 — Setup
+
+**What I worked on:**
+
+- Installed `react`, `react-dom`, `react-router` (version 8, which needs Node 22.22 or newer), `vite`, and `@vitejs/plugin-react`, and added `npm run dev:client` and `npm run build`.
+- Added `vite.config.mjs`. It's `.mjs` because the rest of the project uses `require`. In development, Vite sends `/api` requests to Express.
+- Created `client/` with `App.jsx` (the sidebar and the routes), a `Sidebar` component, Settings, and a Page Not Found screen.
+- The sidebar highlights the current link by comparing the path and the query string. React Router's `NavLink` only compares the path, so it would highlight Research Library, Questions, and Discoveries together.
+- Copied `styles.css` into `client/src/`, with the two-column layout on `#root` instead of `body`, because React draws everything inside `<div id="root">`.
+
+**Testing:** 62 checks passed, and the Settings and sidebar screenshots were identical to the original.
+
+### Step 1 — Research Library, Questions, and Discoveries
+
+**What I worked on:**
+
+- Built `LibraryPage` with two components, `EntryListItem` and `SearchBox`, and moved the shared helpers (`typeLabels`, `formatDate`, `matchesSearch`) into `entryHelpers.js`. The search box is controlled: the page keeps the search text in state.
+- Research Library and Questions use the same component, so going from one to the other would keep the search text. `App.jsx` gives `<Routes>` a `key` that changes on every navigation, so each one starts the screen fresh, like opening a new HTML page.
+
+**Testing:** 192 checks passed. List items, headings, messages, and search results matched the original pages, along with the loading, error, and empty states and Back/Forward. 24 screenshots were identical.
+
+### Step 2 — Dashboard
+
+**What I worked on:**
+
+- Moved the loading code out of `LibraryPage` into a custom hook, `useEntries()`, which returns `{ entries, status }`, and used it in the new `DashboardPage`.
+
+**Testing:** 78 checks passed, covering the recent list, search, loading and error states, a database with three entries and an empty one, and navigation. 9 screenshots were identical. At first 28 comparisons failed only because the original `index.html` has indentation whitespace that React doesn't create, so the test now ignores whitespace between tags.
+
+### Step 3 — Entry View and Delete
+
+**What I worked on:**
+
+- Built `EntryPage`, which reads the id from the address with `useParams()` and loads the entry with `getEntry()`, and `SourceItem`, which only turns `http://` and `https://` addresses into links.
+- Delete asks with `window.confirm()`, disables the button while it works, and goes to the Research Library with `useNavigate()`. If it fails, the entry stays on screen with a message.
+
+**Testing:** 118 checks passed: every sample entry plus edge cases, loading and error states, and Delete (cancel, success, double-click, and failures). 26 screenshots were identical. Two earlier checks expected Page Not Found after clicking an entry, so I updated them.
+
+### Simplifying Steps 0–3
+
+Before moving on, I went back over the React code and made it simpler: shorter comments that explain decisions rather than basic React, `entries.js` renamed to `entryHelpers.js`, clearer variable names in `LibraryPage`, and a guard removed from the loading code that this app doesn't need. All the test suites still pass.
+
+### Differences from the Original
+
+- Typing a search while the entries are still loading used to show "No research entries yet." until they arrived. React keeps showing "Loading…".
+- `/entries` without an id shows Page Not Found instead of "No entry was selected".
+- React Router adds an unused `data-discover="true"` attribute to its links, and searches aren't logged to the console anymore.
+
+### Outstanding Issues
+
+- **No error boundary yet.** If the API ever returned an entry with `notes` or `sources` set to `null`, the original pages showed a "couldn't be loaded" message, but React stops drawing the whole app. The API can't send that since Stage 8. I'll add an error boundary (a component around the screens that shows a message instead of a blank page) in Step 6, so it covers every screen.
+- **`/entries/new` is read as an entry id.** Until the editor is migrated, New Research Entry opens the Entry View, which shows "This link doesn't point to a valid entry." Step 5 adds the `/entries/new` route. No temporary workaround until then.
+
+---
+
 ## What's Next
 
 In this order:
 
-- Migrate the frontend to React.
+- Finish the React migration: the Sources page (Step 4), the editor (Step 5), and the switch-over (Step 6), where Express serves the built React app, `public/` is removed, and the error boundary is added.
 - CSS and visual design work.
 - Final testing.
-- Last: deploy to Render (set `MONGODB_URI`, allow Render in Atlas Network Access, and use Node.js 20.19 or newer).
+- Last: deploy to Render (requirements are in the README).
 
 ---
 

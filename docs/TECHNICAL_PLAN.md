@@ -6,7 +6,7 @@ I'm rebuilding Rabbit Tracks Journal from the ground up, starting with the found
 
 I want to understand how each part of the application works, why it's needed, and how the pieces connect.
 
-The application uses HTML, CSS, and JavaScript on the frontend, Node.js and Express on the backend, and MongoDB Atlas with Mongoose for storage (see Decision 7 in `DECISIONS.md`; this replaces the earlier React plan). Migrating the frontend to React is planned for later (see Development Approach). The frontend communicates with the application's own API to create, read, update, and delete entries. I'll introduce additional tools and technologies when there's a reason for them, rather than adding dependencies before I need them.
+The application uses HTML, CSS, and JavaScript on the frontend, Node.js and Express on the backend, and MongoDB Atlas with Mongoose for storage (see Decision 7 in `DECISIONS.md`; this replaces the earlier React plan). I'm now migrating the frontend to React (stage 9 below). The frontend communicates with the application's own API to create, read, update, and delete entries. I'll introduce additional tools and technologies when there's a reason for them, rather than adding dependencies before I need them.
 
 ## Application Structure
 
@@ -19,10 +19,12 @@ I'm keeping the project structure straightforward.
 - `data/` holds the eight sample entries (`sample-entries.json`) and `init-sample-entries.js`, which sets them up on startup (see Sample Entries below).
 - `public/` contains one HTML file per screen (`index.html`, `library.html`, `entry.html`, `editor.html`, `sources.html`, `settings.html`), the shared `styles.css`, and a `js/` folder with `api.js` (shared API helpers), `nav.js` (shared sidebar highlighting), `entry-list.js` (shared list items and search for the Dashboard and library), `source-item.js` (shared source display for the Entry View and Sources page), and one script per page (`dashboard.js`, `library.js`, `entry.js`, `editor.js`, `sources.js`).
 - Search, the Questions/Discoveries filters, and the Sources list run in the browser on entries already loaded from `GET /api/entries`. The API has no search or filter parameters.
+- `client/` holds the React frontend that's replacing `public/` (stage 9, in progress). `App.jsx` lists the routes, `pages/` has one component per screen, and `components/` has the pieces screens share (`Sidebar`, `EntryListItem`, `SearchBox`, `SourceItem`). `api.js`, `entryHelpers.js`, and the `useEntries()` hook hold the shared code. Vite (`vite.config.mjs`) builds it into `dist/`, and in development runs it on its own server, sending `/api` requests to Express.
+- The migration hasn't changed the backend, the API, the database setup, the sample entries, or `public/`. Until the switch-over, Express still serves `public/`.
 - `.env` (local only, not committed) holds settings such as the port and database connection string. `.env.example` lists the variables needed.
 
 **Planned:**
-- Migrating the frontend to React. The current frontend is plain HTML, CSS, and JavaScript.
+- Finishing the React migration (stage 9 below).
 - Deploying to Render, as the last stage (requirements are in the README).
 
 ## Data Model
@@ -65,7 +67,14 @@ I'll build the application in stages:
 6. Add dashboard data and search. *(Completed)*
 7. Add the Sources and Settings screens, responsive styling, and sample entries set up on startup. *(Completed)*
 8. Finish the remaining foundation work. *(Completed)*
-9. Migrate the frontend to React.
+9. Migrate the frontend to React, one screen at a time. *(In progress)*
+   - Step 0: Vite, React, and React Router setup, the shared sidebar, and Settings. *(Completed)*
+   - Step 1: Research Library, Questions, and Discoveries. *(Completed)*
+   - Step 2: Dashboard, and the shared `useEntries()` hook. *(Completed)*
+   - Step 3: Entry View and Delete. *(Completed)*
+   - Step 4: Sources page.
+   - Step 5: Editor (create and edit), including the `/entries/new` route.
+   - Step 6: Switch over: Express serves the built React app from `dist/` (with a fallback so addresses like `/entries/:id` work when loaded directly), `public/` is removed, and an error boundary is added.
 10. CSS and visual design work.
 11. Final testing: test the application and fix problems.
 12. Deploy to Render.

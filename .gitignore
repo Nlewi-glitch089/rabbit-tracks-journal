@@ -1,6 +1,9 @@
 # Installed packages (recreated with `npm install`)
 node_modules/
 
+# Built React app (recreated with `npm run build`)
+dist/
+
 # Local environment variables (contains real credentials, never commit)
 .env
 

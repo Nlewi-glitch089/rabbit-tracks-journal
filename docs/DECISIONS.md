@@ -10,7 +10,7 @@ This document records the decisions I've made while planning and building Rabbit
 
 ## 2. Using React
 
-> **Superseded by Decision 7.** Kept here as a record of the original plan. Migrating the frontend to React is now planned as later work (see `TECHNICAL_PLAN.md`). It isn't part of the current application.
+> Kept as a record of the original plan. Decision 7 replaced it with plain HTML, CSS, and JavaScript. Decision 13 is a later, separate choice to move the frontend to React.
 
 **Decision:** Use React for the frontend.
 
@@ -48,6 +48,8 @@ This document records the decisions I've made while planning and building Rabbit
 
 ## 8. Separate HTML Pages Served by Express
 
+> Replaced by Decision 13 once the React version takes over.
+
 **Decision:** Each screen is its own HTML file in `public/`. Express serves both these files and the API from one server.
 
 **Why:** Each page maps directly to a screen, so there's no client-side router to build or explain, and the browser's Back button works normally. Running everything from one server means one start command and no cross-origin setup. The trade-off is that the sidebar markup is repeated on each page.
@@ -75,5 +77,11 @@ This document records the decisions I've made while planning and building Rabbit
 **Decision:** The application uses the database in `MONGODB_URI` (MongoDB's default database name), with no separate setting for demo or deployed data.
 
 **Why:** I don't want to switch databases before presenting or configure a different one for each environment. The trade-off is that wherever the same connection string is used, the entries are shared.
+
+## 13. React Single-Page App with Vite and React Router
+
+**Decision:** Move the frontend to React as a single-page app, built with Vite and using React Router for navigation. Screens get new addresses, like `/library` and `/entries/:id`. Once the migration is finished, Express serves the built app and the API from one server again.
+
+**Why:** React Router keeps links and the Back button working without reloading the page, and one `Sidebar` component replaces the copy on every page. The trade-offs are a build step and, while developing, a second terminal for Vite's server.
 
 I'll add to this document whenever I make another decision that changes the direction, structure, or behavior of Rabbit Tracks Journal.

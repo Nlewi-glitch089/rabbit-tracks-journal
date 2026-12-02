@@ -116,7 +116,7 @@ These wireframes serve as the reference for the initial frontend implementation.
 
 ## 9. Implementation Reference
 
-The initial frontend is built to match the established wireframe using HTML, CSS, and JavaScript. Migrating it to React, then more CSS and visual design work, are planned for later.
+The initial frontend is built to match the established wireframe using HTML, CSS, and JavaScript. It's being migrated to React with the same styles, and more CSS and visual design work comes after that.
 
 The design should remain consistent across screens, with shared navigation and a common layout where appropriate.
 

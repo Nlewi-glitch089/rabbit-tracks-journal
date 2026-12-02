@@ -1,0 +1,34 @@
+// The layout every screen shares: the sidebar, then the screen that matches the address.
+
+import { Routes, Route, useLocation } from "react-router";
+import Sidebar from "./components/Sidebar.jsx";
+import DashboardPage from "./pages/DashboardPage.jsx";
+import LibraryPage from "./pages/LibraryPage.jsx";
+import EntryPage from "./pages/EntryPage.jsx";
+import SettingsPage from "./pages/SettingsPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
+
+function App() {
+  const location = useLocation();
+
+  return (
+    <>
+      <Sidebar />
+      <main className="content">
+        {/* location.key is new on every navigation, and a new key makes React start the screen
+            over: entries load again and the search box is empty, like opening a new HTML page.
+            Without it, going from Research Library to Questions would keep the search text,
+            because both use LibraryPage. */}
+        <Routes key={location.key}>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/library" element={<LibraryPage />} />
+          <Route path="/entries/:id" element={<EntryPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+    </>
+  );
+}
+
+export default App;

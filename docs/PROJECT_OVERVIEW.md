@@ -79,33 +79,14 @@ I'm prioritizing clarity, usability, and a straightforward experience over addin
 
 I'm rebuilding the application from the ground up with an emphasis on understanding the implementation rather than simply producing a finished interface.
 
-The frontend is built with HTML, CSS, and JavaScript, and the backend with Node.js and Express. Research entries are stored in MongoDB Atlas using Mongoose, and the frontend creates, reads, updates, and deletes entries through the application's own API.
+The frontend is built with HTML, CSS, and JavaScript, and I'm migrating it to React one screen at a time. The backend is built with Node.js and Express. Research entries are stored in MongoDB Atlas using Mongoose, and the frontend creates, reads, updates, and deletes entries through the application's own API.
 
 I'm developing incrementally and maintaining documentation throughout the process so that technical decisions, progress, and lessons learned remain accessible.
 
 ## Project Status
 
-**Completed:**
-- Initial project reset and development direction.
-- Initial Excalidraw wireframes.
-- Initial user-flow mapping.
-- Repository and documentation structure.
-- Initial HTML, CSS, and JavaScript file creation.
-- Node.js and Express server foundation.
-- Refining the application purpose and requirements.
-- Confirming the MVP scope.
-- M2 — MongoDB and API: database connection, entry model, and API routes for creating, reading, updating, and deleting entries.
-- M3 — Application layout: shared sidebar navigation, colors, typography, and narrow-screen layout.
-- M4 — Research entry editor: creating and editing entries from the frontend, with validation messages.
-- M5 — Research Library and Entry View: listing entries, Questions/Discoveries filtering, viewing one entry, and deleting entries.
-- M6 — Dashboard and search: recently updated entries on the Dashboard, and search on the Dashboard and Research Library.
-- M7 — Sources page, responsive pass, and sample entries: all sources in one list, layout fixes for narrow screens and long text, and eight sample entries set up automatically on startup.
-- Stage 8 — Foundation fixes: JSON error responses for the whole API, entries can't be saved with empty (null) notes or sources, and the library ignores unknown `?type=` values.
+The first version is complete: every screen works with HTML, CSS, and JavaScript, backed by the Express API and MongoDB Atlas. I'm now migrating the frontend to React, and after that come visual design work, final testing, and deploying to Render.
 
-**Still to come, in this order:**
-- Migrating the frontend to React.
-- CSS and visual design work.
-- Final testing.
-- Deploying to Render, as the last stage.
+The stages are listed in `TECHNICAL_PLAN.md`, and the work behind each one is in `DEVELOPMENT_LOG.md`.
 
 This document will be updated as the application's purpose, requirements, and implementation become more defined.
