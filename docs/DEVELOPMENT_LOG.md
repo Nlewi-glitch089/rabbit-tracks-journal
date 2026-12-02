@@ -251,7 +251,7 @@ All against throwaway databases. Ran the M7 regression suite before and after th
 
 ## Stage 9 — React Migration
 
-**Status:** In progress (Steps 0–5 done, Step 6 to go)
+**Status:** In progress (Steps 0–5 and 6A done, Step 6B to go)
 
 I'm moving the frontend to React one screen at a time, as a single-page app built with Vite and React Router. Express keeps serving the original `public/` app until every screen is migrated. I test each React screen against the original page with the same throwaway data, on the Vite dev server and on the built app, and compare full-page screenshots at widths from 320 to 1440px.
 
@@ -319,22 +319,36 @@ Before moving on, I went back over the React code and made it simpler: shorter c
 
 **Testing:** 131 checks passed: opening both routes directly and after a refresh, every sample entry plus edge cases, every validation message, adding and removing source rows, creating and editing (saved data compared with the original), Cancel, Back/Forward, loading and load errors, "Saving…" and a double-click sending one request, and save failures (400, deleted entry, a real 413, network, 500). 30 screenshots were identical. The Step 1, 2, and 4 tests still pass. Two Step 3 checks expected Page Not Found after clicking Edit Entry, so they now expect the editor, and Step 3 passes too.
 
+### Step 6A — Error Boundary
+
+I split Step 6 in two: the error boundary first (6A), while `public/` is still there to compare against, and the switch-over to Express later (6B).
+
+**What I worked on:**
+
+- Added `ErrorBoundary`, a class component (React has no hook for this) around the screens in `App.jsx`. If a screen throws while drawing, it shows "Something Went Wrong" with a link to the Dashboard instead of a blank page. The sidebar is outside it, so it keeps working.
+- It gets the same `key={location.key}` as `<Routes>`, so moving to another screen clears the error, and going Back tries the broken screen again.
+- It doesn't catch errors in event handlers or API calls. The screens already handle those with their own messages.
+
+**Testing:** 72 checks passed. With Chrome rewriting API answers so `notes` or `sources` were `null`, the Entry View, Research Library, Questions, Discoveries, Dashboard (including a search that reaches a bad entry), and Sources all showed the fallback, with the sidebar and the Dashboard link working, Back/Forward retrying, no sideways scrolling, and only React's own report of the error in the console. Every normal screen still draws without it. The Step 1–5 tests still pass.
+
 ### Differences from the Original
 
 - Typing a search while the entries are still loading used to show "No research entries yet." until they arrived. React keeps showing "Loading…".
 - `/entries` without an id shows Page Not Found instead of "No entry was selected".
 - React Router adds an unused `data-discover="true"` attribute to its links, and searches and the Sources page's source count aren't logged to the console anymore.
+- If an entry came back with `notes` or `sources` set to `null`, the original pages showed their own "couldn't be loaded" message. React shows the "Something Went Wrong" screen instead. The API can't send that since Stage 8.
 
 ### Outstanding Issues
 
-- **No error boundary yet.** If the API ever returned an entry with `notes` or `sources` set to `null`, the original pages showed a "couldn't be loaded" message, but React stops drawing the whole app. The API can't send that since Stage 8. I'll add an error boundary (a component around the screens that shows a message instead of a blank page) in Step 6, so it covers every screen.
+- **The editor with `notes: null`.** The error boundary doesn't cover this, because nothing throws: the editor opens with an empty Notes box, and saving would be refused by the API with a 400 message. (With `sources: null`, the editor shows its own "couldn't be loaded" message.) The API can't send either since Stage 8, so I'm leaving it.
+
 ---
 
 ## What's Next
 
 In this order:
 
-- Finish the React migration with the switch-over (Step 6), where Express serves the built React app, `public/` is removed, and the error boundary is added.
+- Finish the React migration with the switch-over (Step 6B), where Express serves the built React app and `public/` is removed.
 - CSS and visual design work.
 - Final testing.
 - Last: deploy to Render (requirements are in the README).

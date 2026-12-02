@@ -74,7 +74,8 @@ I'll build the application in stages:
    - Step 3: Entry View and Delete. *(Completed)*
    - Step 4: Sources page. *(Completed)*
    - Step 5: Editor (create and edit), including the `/entries/new` route. *(Completed)*
-   - Step 6: Switch over: Express serves the built React app from `dist/` (with a fallback so addresses like `/entries/:id` work when loaded directly), `public/` is removed, and an error boundary is added.
+   - Step 6A: Error boundary: a component around the screens that shows a message instead of a blank page if a screen fails to draw. *(Completed)*
+   - Step 6B: Switch over: Express serves the built React app from `dist/` (with a fallback so addresses like `/entries/:id` work when loaded directly), and `public/` is removed.
 10. CSS and visual design work.
 11. Final testing: test the application and fix problems.
 12. Deploy to Render.
