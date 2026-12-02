@@ -72,7 +72,7 @@ I'll build the application in stages:
    - Step 1: Research Library, Questions, and Discoveries. *(Completed)*
    - Step 2: Dashboard, and the shared `useEntries()` hook. *(Completed)*
    - Step 3: Entry View and Delete. *(Completed)*
-   - Step 4: Sources page.
+   - Step 4: Sources page. *(Completed)*
    - Step 5: Editor (create and edit), including the `/entries/new` route.
    - Step 6: Switch over: Express serves the built React app from `dist/` (with a fallback so addresses like `/entries/:id` work when loaded directly), `public/` is removed, and an error boundary is added.
 10. CSS and visual design work.

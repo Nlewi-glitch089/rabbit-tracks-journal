@@ -251,7 +251,7 @@ All against throwaway databases. Ran the M7 regression suite before and after th
 
 ## Stage 9 — React Migration
 
-**Status:** In progress (Steps 0–3 done, Steps 4–6 to go)
+**Status:** In progress (Steps 0–4 done, Steps 5–6 to go)
 
 I'm moving the frontend to React one screen at a time, as a single-page app built with Vite and React Router. Express keeps serving the original `public/` app until every screen is migrated. I test each React screen against the original page with the same throwaway data, on the Vite dev server and on the built app, and compare full-page screenshots at widths from 320 to 1440px.
 
@@ -297,11 +297,21 @@ I'm moving the frontend to React one screen at a time, as a single-page app buil
 
 Before moving on, I went back over the React code and made it simpler: shorter comments that explain decisions rather than basic React, `entries.js` renamed to `entryHelpers.js`, clearer variable names in `LibraryPage`, and a guard removed from the loading code that this app doesn't need. All the test suites still pass.
 
+### Step 4 — Sources Page
+
+**What I worked on:**
+
+- Built `SourcesPage`, which loads entries with `useEntries()` and lists every source in one list: entries most recently updated first, and each entry's sources in their saved order. Each source has a "From:" link to its entry.
+- Reused `SourceItem` from the Entry View. It now takes two optional props, `className` and `children`, so the Sources page can add the divider class and the "From:" line inside the same `<li>`. The Entry View passes neither, so it looks the same as before.
+- Added the `/sources` route. The sidebar already linked to it, and the styles were already in `styles.css`.
+
+**Testing:** 46 checks passed: the sample sources and edge cases (non-web addresses, no address, HTML in titles, an entry with no sources), loading, empty, and error states, the "From:" links and Back/Forward, and no console errors. 6 screenshots were identical. The Step 1–3 tests still pass. One Step 3 check moved to Sources expecting a screen that loads nothing, so it now moves to Settings instead.
+
 ### Differences from the Original
 
 - Typing a search while the entries are still loading used to show "No research entries yet." until they arrived. React keeps showing "Loading…".
 - `/entries` without an id shows Page Not Found instead of "No entry was selected".
-- React Router adds an unused `data-discover="true"` attribute to its links, and searches aren't logged to the console anymore.
+- React Router adds an unused `data-discover="true"` attribute to its links, and searches and the Sources page's source count aren't logged to the console anymore.
 
 ### Outstanding Issues
 
@@ -314,7 +324,7 @@ Before moving on, I went back over the React code and made it simpler: shorter c
 
 In this order:
 
-- Finish the React migration: the Sources page (Step 4), the editor (Step 5), and the switch-over (Step 6), where Express serves the built React app, `public/` is removed, and the error boundary is added.
+- Finish the React migration: the editor (Step 5) and the switch-over (Step 6), where Express serves the built React app, `public/` is removed, and the error boundary is added.
 - CSS and visual design work.
 - Final testing.
 - Last: deploy to Render (requirements are in the README).

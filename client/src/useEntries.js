@@ -1,5 +1,5 @@
 // Custom hook that loads every entry from the API when a screen first appears.
-// Used by the screens that list entries (Dashboard and Research Library).
+// Used by the screens that list entries (Dashboard, Research Library, and Sources).
 // Returns { entries, status }, where status is "loading", "loaded", or "error".
 
 import { useEffect, useState } from "react";
