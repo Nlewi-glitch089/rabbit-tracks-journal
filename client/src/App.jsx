@@ -5,6 +5,7 @@ import Sidebar from "./components/Sidebar.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import LibraryPage from "./pages/LibraryPage.jsx";
 import EntryPage from "./pages/EntryPage.jsx";
+import EditorPage from "./pages/EditorPage.jsx";
 import SourcesPage from "./pages/SourcesPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
@@ -23,7 +24,10 @@ function App() {
         <Routes key={location.key}>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/library" element={<LibraryPage />} />
+          {/* /entries/new is matched before /entries/:id, because React Router prefers exact text */}
+          <Route path="/entries/new" element={<EditorPage />} />
           <Route path="/entries/:id" element={<EntryPage />} />
+          <Route path="/entries/:id/edit" element={<EditorPage />} />
           <Route path="/sources" element={<SourcesPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<NotFoundPage />} />

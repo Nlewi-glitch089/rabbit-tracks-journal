@@ -251,7 +251,7 @@ All against throwaway databases. Ran the M7 regression suite before and after th
 
 ## Stage 9 — React Migration
 
-**Status:** In progress (Steps 0–4 done, Steps 5–6 to go)
+**Status:** In progress (Steps 0–5 done, Step 6 to go)
 
 I'm moving the frontend to React one screen at a time, as a single-page app built with Vite and React Router. Express keeps serving the original `public/` app until every screen is migrated. I test each React screen against the original page with the same throwaway data, on the Vite dev server and on the built app, and compare full-page screenshots at widths from 320 to 1440px.
 
@@ -307,6 +307,18 @@ Before moving on, I went back over the React code and made it simpler: shorter c
 
 **Testing:** 46 checks passed: the sample sources and edge cases (non-web addresses, no address, HTML in titles, an entry with no sources), loading, empty, and error states, the "From:" links and Back/Forward, and no console errors. 6 screenshots were identical. The Step 1–3 tests still pass. One Step 3 check moved to Sources expecting a screen that loads nothing, so it now moves to Settings instead.
 
+### Step 5 — Editor
+
+**What I worked on:**
+
+- Built `EditorPage`, one form for both creating (`/entries/new`) and editing (`/entries/:id/edit`). In edit mode it loads the entry with `getEntry()` and keeps the form hidden until it arrives. It saves with `createEntry()` or `updateEntry()`, then goes to the Research Library (new) or back to the entry (edited).
+- The inputs are controlled: the title, type, notes, and source rows live in state. Each source row gets its own key, so removing a row removes the right one even after rows are added or deleted.
+- Kept the original validation messages, `noValidate`, the "Saving…" button that stops a second save, and the 400, 404, and 413 messages.
+- Added both routes. React Router prefers the exact `/entries/new` over `/entries/:id`, so the two don't clash, and the Dashboard and Entry View links already pointed to them.
+- JSX drops the space the original HTML had between the Question and Discovery labels, so it's written out. The screenshot comparison caught this.
+
+**Testing:** 131 checks passed: opening both routes directly and after a refresh, every sample entry plus edge cases, every validation message, adding and removing source rows, creating and editing (saved data compared with the original), Cancel, Back/Forward, loading and load errors, "Saving…" and a double-click sending one request, and save failures (400, deleted entry, a real 413, network, 500). 30 screenshots were identical. The Step 1, 2, and 4 tests still pass. Two Step 3 checks expected Page Not Found after clicking Edit Entry, so they now expect the editor, and Step 3 passes too.
+
 ### Differences from the Original
 
 - Typing a search while the entries are still loading used to show "No research entries yet." until they arrived. React keeps showing "Loading…".
@@ -316,15 +328,13 @@ Before moving on, I went back over the React code and made it simpler: shorter c
 ### Outstanding Issues
 
 - **No error boundary yet.** If the API ever returned an entry with `notes` or `sources` set to `null`, the original pages showed a "couldn't be loaded" message, but React stops drawing the whole app. The API can't send that since Stage 8. I'll add an error boundary (a component around the screens that shows a message instead of a blank page) in Step 6, so it covers every screen.
-- **`/entries/new` is read as an entry id.** Until the editor is migrated, New Research Entry opens the Entry View, which shows "This link doesn't point to a valid entry." Step 5 adds the `/entries/new` route. No temporary workaround until then.
-
 ---
 
 ## What's Next
 
 In this order:
 
-- Finish the React migration: the editor (Step 5) and the switch-over (Step 6), where Express serves the built React app, `public/` is removed, and the error boundary is added.
+- Finish the React migration with the switch-over (Step 6), where Express serves the built React app, `public/` is removed, and the error boundary is added.
 - CSS and visual design work.
 - Final testing.
 - Last: deploy to Render (requirements are in the README).
