@@ -53,7 +53,7 @@ Users should be able to search through their saved research and find the entry t
 
 Users can associate sources with their research entries.
 
-The Sources page lists every source from every entry in one place, newest entry first, so users can review their references without opening each entry. Each source shows its address, and a "From:" link opens the entry it belongs to.
+The Sources page lists every source from every entry in one place, most recently updated entry first, so users can review their references without opening each entry. Each source shows its address, and a "From:" link opens the entry it belongs to.
 
 **User flow:**
 
@@ -63,7 +63,7 @@ Sidebar → Sources → "From:" link → Entry View
 
 When a user opens an existing entry, they should be able to review its contents and make changes.
 
-The same editor used to create entries will be used to edit them. After saving or canceling an edit, the user returns to that entry's page.
+The same editor used to create entries is used to edit them. After saving or canceling an edit, the user returns to that entry's page.
 
 ## 7. Saving Changes
 
@@ -73,4 +73,4 @@ When a user saves an entry, the changes should be reflected wherever that entry 
 
 When a user opens an existing entry, they can also delete it. They'll be asked to confirm first. Once it's deleted, it no longer appears anywhere in the application.
 
-I'll update these flows as I work through the wireframes and decide how each interaction should behave.
+I'll update these flows if the way the app works changes.

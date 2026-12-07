@@ -100,7 +100,7 @@ Settings is a placeholder in the first version. Preferences may be added later i
 
 These sections follow the same overall layout and navigation structure as the rest of the application.
 
-**As implemented:** The Sources page (`sources.html`) is one flat list of every source from every entry, newest entry first, using the same dividers as the Research Library. Each source looks the same as on the Entry View, because both pages use the same code (`js/source-item.js`): the title (a link that opens in a new tab if it has a web address) with the address underneath. Below that, a "From:" line links to the entry it belongs to. Settings shows a short placeholder message.
+**As implemented:** The Sources page (`sources.html`) is one flat list of every source from every entry, most recently updated entry first, using the same dividers as the Research Library. Each source looks the same as on the Entry View, because both pages use the same code (`js/source-item.js`): the title (a link that opens in a new tab if it has a web address) with the address underneath. Below that, a "From:" line links to the entry it belongs to. Settings shows a short placeholder message.
 
 ## 8. User Flows and Wireframes
 
@@ -116,7 +116,7 @@ These wireframes serve as the reference for the initial frontend implementation.
 
 ## 9. Implementation Reference
 
-The initial frontend is built to match the established wireframe using HTML, CSS, and JavaScript. It's being migrated to React with the same styles, and more CSS and visual design work comes after that.
+The frontend is built to match the established wireframe using HTML, CSS, and JavaScript. For now, CSS changes are limited to small fixes.
 
 The design should remain consistent across screens, with shared navigation and a common layout where appropriate.
 

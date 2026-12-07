@@ -65,7 +65,7 @@ The application includes:
 
 Questions and discoveries use the same underlying entry structure and shared editor.
 
-The application starts with eight sample research entries about rabbits, so it isn't empty the first time it's opened. They behave like any other entry.
+The application starts with eight sample research entries on topics like elevator pitches, APIs, and accessibility, so it isn't empty the first time it's opened. They behave like any other entry.
 
 ## What I Want the Experience to Feel Like
 
@@ -79,13 +79,13 @@ I'm prioritizing clarity, usability, and a straightforward experience over addin
 
 I'm rebuilding the application from the ground up with an emphasis on understanding the implementation rather than simply producing a finished interface.
 
-The frontend is built with HTML, CSS, and JavaScript, and I'm migrating it to React one screen at a time. The backend is built with Node.js and Express. Research entries are stored in MongoDB Atlas using Mongoose, and the frontend creates, reads, updates, and deletes entries through the application's own API.
+The frontend is built with HTML, CSS, and JavaScript. The backend is built with Node.js and Express. Research entries are stored in MongoDB Atlas using Mongoose, and the frontend creates, reads, updates, and deletes entries through the application's own API.
 
 I'm developing incrementally and maintaining documentation throughout the process so that technical decisions, progress, and lessons learned remain accessible.
 
 ## Project Status
 
-The first version is complete: every screen works with HTML, CSS, and JavaScript, backed by the Express API and MongoDB Atlas. I'm now migrating the frontend to React, and after that come visual design work, final testing, and deploying to Render.
+The first version is complete: every screen works with HTML, CSS, and JavaScript, backed by the Express API and MongoDB Atlas. Now I'm reviewing the code until I can explain it on my own and making small improvements. After that come final testing, getting it ready to demo, and deploying to Render.
 
 The stages are listed in `TECHNICAL_PLAN.md`, and the work behind each one is in `DEVELOPMENT_LOG.md`.
 
